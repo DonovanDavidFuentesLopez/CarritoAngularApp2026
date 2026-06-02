@@ -12,7 +12,13 @@
       <a class="btn btn--ghost" routerLink="/tienda" routerLinkActive="is-active">Tienda</a>
 
       @if (authService.isLoggedIn()) {
-        <a class="btn btn--ghost" routerLink="/carrito" routerLinkActive="is-active">Mi carrito</a>
+        <a class="btn btn--ghost cart-link" routerLink="/carrito" routerLinkActive="is-active">
+          <i class="ti ti-shopping-cart"></i>
+          Mi carrito
+          @if (cartCount() > 0) {
+            <span class="cart-badge">{{ cartCount() }}</span>
+          }
+        </a>
         <a class="btn btn--ghost" routerLink="/mis-pedidos" routerLinkActive="is-active">Mis pedidos</a>
 
         @if (authService.isAdmin()) {

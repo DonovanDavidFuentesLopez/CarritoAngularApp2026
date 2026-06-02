@@ -50,12 +50,11 @@
                           (change)="updateQuantity(item, +$any($event.target).value)"
                         />
                       </td>
-                      <td class="col-num">{{ item.subtotal }}</td>
                       <td class="col-actions">
-                        <button
-                          class="btn btn--danger btn--sm"
+                        <button 
+                          class="btn btn--danger btn--sm" 
                           type="button"
-                          (click)="removeItem(item)"
+                          (click)="askRemoveItem(item)"
                         >
                           Quitar
                         </button>
@@ -108,4 +107,27 @@
       </form>
     </div>
   </dialog>
+
+  <dialog #removeItemDialog class="modal modal--confirm" (click)="onRemoveBackdrop($event)">
+  <div class="modal__surface card" (click)="$event.stopPropagation()">
+    <header class="card__head modal__head">
+      <h2 class="h2">Quitar producto</h2>
+    </header>
+    <div class="modal__body">
+      <p>
+        ¿Seguro que quieres quitar
+        <strong>{{ pendingRemoveName() }}</strong> del carrito?
+      </p>
+      <p class="muted">Podrás volver a agregarlo desde la tienda.</p>
+    </div>
+    <footer class="modal__foot">
+      <button class="btn btn--ghost" type="button" (click)="closeRemoveModal()">
+        Cancelar
+      </button>
+      <button class="btn btn--danger" type="button" (click)="confirmRemove()">
+        Sí, quitar
+      </button>
+    </footer>
+  </div>
+</dialog>
   

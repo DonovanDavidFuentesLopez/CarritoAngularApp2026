@@ -1,6 +1,6 @@
-import { inject, Injectable } from '@angular/core';
+import { inject, Injectable, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable } from 'rxjs';
+import { Observable, tap } from 'rxjs';
 import { environment } from '@environments/environment';
 '';
 import { OrderInterface } from '@modules/pedidos/order.model';
@@ -19,9 +19,12 @@ export class CartService {
   
   private readonly url = `${environment.apiUrl}/api/shoppingcart/carts/`;
   private readonly http = inject(HttpClient);
+  public readonly cartItemCount = signal<number>(0);
 
   public getCurrentCart(): Observable<CartInterface> {
-    return this.http.get<CartInterface>(`${this.url}current/`);
+    return this.http.get<CartInterface>(`${this.url}current/`).pipe(
+      tap(cart => this.cartItemCount.set(cart.total_items))
+    );
   }
 
   public addItem(cartId: number, payload: AddToCartPayload): Observable<CartInterface> {

@@ -1,4 +1,4 @@
-import { Component, OnInit, inject, signal, viewChild, ElementRef } from '@angular/core';
+import { Component, OnInit, inject, signal, viewChild, ElementRef, computed } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
 import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { CartService } from '@core/service/cart';
@@ -20,6 +20,12 @@ export class Carrito implements OnInit  {
   private readonly toastService = inject(ToastService);
 
   private readonly checkoutDialogRef = viewChild.required<ElementRef<HTMLDialogElement>>('checkoutDialog');
+  
+  private readonly removeItemDialogRef = viewChild.required<ElementRef<HTMLDialogElement>>('removeItemDialog');
+  protected readonly pendingRemoveItem = signal<CartItemInterface | null>(null);
+  protected readonly pendingRemoveName = computed(() =>
+    this.pendingRemoveItem()?.product_name ?? ''
+  );
 
   protected readonly cart = signal<CartInterface | null>(null);
 
@@ -49,16 +55,6 @@ export class Carrito implements OnInit  {
       this.cart.set(updated);
     });
 
-  }
-
-  protected removeItem(item: CartItemInterface): void {
-    const cart = this.cart();
-    if (!cart) return;
-
-    this.cartService.removeItem(cart.id, item.id).subscribe((updated) => {
-      this.cart.set(updated);
-      this.toastService.show('Producto quitado del carrito', 'success');
-    });
   }
 
   protected closeCheckout(): void {
@@ -106,8 +102,30 @@ export class Carrito implements OnInit  {
       });
   }
 
+  protected askRemoveItem(item: CartItemInterface): void {
+    this.pendingRemoveItem.set(item);
+    setTimeout(() => this.removeItemDialogRef().nativeElement.showModal(), 0);
+  }
 
-  
+  protected closeRemoveModal(): void {
+    this.removeItemDialogRef().nativeElement.close();
+    this.pendingRemoveItem.set(null);
+  }
 
+  protected onRemoveBackdrop(event: MouseEvent): void {
+    if (event.target === event.currentTarget) this.closeRemoveModal();
+  }
+
+  protected confirmRemove(): void {
+    const item = this.pendingRemoveItem();
+    const cart = this.cart();
+    if (!item || !cart) return;
+
+    this.cartService.removeItem(cart.id, item.id).subscribe((updated) => {
+      this.cart.set(updated);
+      this.toastService.show('Producto quitado del carrito', 'success');
+      this.closeRemoveModal();
+    });
+  }
 
 }

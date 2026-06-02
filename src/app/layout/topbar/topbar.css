@@ -1,15 +1,10 @@
-.topbar{
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-  }
-  
-  .topbar__inner{
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 14px 0;
-    gap: 16px;
-  }
+.topbar {
+  background: #0f172a;   /* dark navy */
+  border-bottom: none;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+}
+
+  .topbar__inner { padding: 12px 0; }
   
   .topbar__actions{
     display: flex;
@@ -40,19 +35,28 @@
   .brand:visited{ color: inherit; }
   .brand:hover{ color: inherit; }
   
-  .brand__logo{
-    width: 40px;
-    height: 40px;
+  .brand__logo {
+    width: 40px; height: 40px;
     border-radius: 12px;
-    background: #111827;
-    color: #ffffff;
-    display: grid;
-    place-items: center;
-    font-weight: 800;
-    letter-spacing: .5px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    display: grid; place-items: center;
+    font-weight: 800; letter-spacing: .5px;
+    box-shadow: 0 0 0 2px rgba(99,102,241,0.4);
   }
-  .brand__name{ font-weight: 800; }
-  .brand__tag{ color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .brand__name { color: #f8fafc; font-weight: 800; }
+  .brand__tag  { color: #94a3b8; font-size: 12px; margin-top: 2px; }
+
+  .cart-link { position: relative; }
+  .cart-badge {
+    position: absolute; top: -6px; right: -6px;
+    background: #ef4444; color: #fff;
+    font-size: 10px; font-weight: 800;
+    min-width: 18px; height: 18px;
+    border-radius: 999px; padding: 0 4px;
+    display: grid; place-items: center;
+    border: 2px solid #0f172a;
+  }
   
   @media (max-width: 640px){
     .topbar__inner{
@@ -75,6 +79,24 @@
     .topbar__actions{
       width: 100%;
       justify-content: flex-start;
+    }
+
+    .topbar__actions .btn.btn--ghost {
+      color: #e2e8f0;
+      border-color: rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+    }
+
+    .topbar__actions .btn.btn--ghost:hover {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.22);
+    }
+
+    .topbar__actions .btn.btn--ghost.is-active {
+      background: rgba(99,102,241,0.25);
+      border-color: rgba(99,102,241,0.5);
+      color: #c7d2fe;
+      box-shadow: none;
     }
   }
   
